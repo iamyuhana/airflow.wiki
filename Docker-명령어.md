@@ -8,17 +8,22 @@ docker composer up    # docker-compose.yaml 파일이 있는 위치에서 실행
 # EmailOperator
 ## 사전 설정 작업(Google)
 * 구글 메일 서버 사용
-* Gmail -> 설정 -> 모든 설정보기 -> 전달 및 POP/IMAP -> IMAP 사용
+* Gmail -> 설정 -> 모든 설정 보기 -> 전달 및 POP/IMAP -> IMAP 사용
 * 구글 계정관리 -> 보안 -> 2단계 인증 -> 앱비밀번호 셋팅
 ## 사전 설정 작업(Airflow)
 * Docker-compose.yaml 편집(environment 항목에 추가)
 ```
-AIRFLOW__SMTP__SMTP_HOST: 'smtp.gmail.com'
-AIRFLOW__SMTP__SMTP_USER: '{gmail 계정}'
-AIRFLOW__SMTP__SMTP_PASSWORD: '{앱비밀번호}'
-AIRFLOW__SMTP__SMTP_PORT: 584
-AIRFLOW__SMTP__SMTP_MAIL_FROM: '{gmail 계정}'
+    AIRFLOW__SMTP__SMTP_HOST: 'smtp.gmail.com'
+    AIRFLOW__SMTP__SMTP_USER: '{gmail 계정}'
+    AIRFLOW__SMTP__SMTP_PASSWORD: '{앱비밀번호}'
+    AIRFLOW__SMTP__SMTP_PORT: 584
+    AIRFLOW__SMTP__SMTP_MAIL_FROM: '{gmail 계정}'
 ```
+
+# PythonOperator
+## 파이썬 오퍼레이터(가장 많이 쓰이는 오퍼레이터)
+* 정의된 파이썬 함수를 실행시키는 오퍼레이터
+* 라이브러리 가져오기: from airflow.operators.python import PythonOperator
 
 # 궁금증
 * 기준일 도래한 경우/도래하지 않은 경우 각각 Trigger DAG를 실행하면 어떻게 될까?
