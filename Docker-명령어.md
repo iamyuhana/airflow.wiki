@@ -35,7 +35,7 @@ docker composer up    # docker-compose.yaml 파일이 있는 위치에서 실행
 * sys.path에 값을 추가하는 방법
   1) 명시적으로 추가(예: sys.path.append('/home/hnyu'))
   2) OS 환경변수 PYTHONPATH에 값을 추가
-
+* Airflow는 자동적으로 dags 폴더와 plugins 폴더를 sys.path에 추가함(컨테이너에서 airflow info 명령을 실행해보기)
 
 # 궁금증
 * 기준일 도래한 경우/도래하지 않은 경우 각각 Trigger DAG를 실행하면 어떻게 될까?
