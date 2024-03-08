@@ -29,5 +29,13 @@ docker composer up    # docker-compose.yaml 파일이 있는 위치에서 실행
 * PythonVirtualennvOperator: 파이썬 가상환경 생성 후 job 수행하고 마무리되면 가상환경 삭제하는 오퍼레이터
 * ExternalPythonOperator: 기존에 존재하는 파이썬 가상환경에서 job 수행하게 하는 오퍼레이터
 
+# 파이썬 모듈 경로 이해
+* from airflow.operators.python import PythonOperator
+* 파이썬은 sys.path 변수에서 모듈의 위치를 검색
+* sys.path에 값을 추가하는 방법
+  1) 명시적으로 추가(예: sys.path.append('/home/hnyu'))
+  2) OS 환경변수 PYTHONPATH에 값을 추가
+
+
 # 궁금증
 * 기준일 도래한 경우/도래하지 않은 경우 각각 Trigger DAG를 실행하면 어떻게 될까?
