@@ -1,0 +1,295 @@
+# 1. 아나콘다 설치 후 셋팅
+## 가상환경 생성
+```
+conda create --name sp_mlops_env
+```
+
+## To activate this environment, use
+```
+$ conda activate sp_mlops_env
+```
+
+## To deactivate an active environment, use
+```
+$ conda deactivate
+```
+
+## 파이썬 설치
+```
+$ conda install --name sp_mlops_env python
+```
+
+## 가상환경 환경 확인
+```
+(base) $ conda activate sp_mlops_env
+(sp_mlops_env) $ conda env list
+(sp_mlops_env) $ conda info --envs
+(sp_mlops_env) $ conda env export > environment_sp_mlops.yml
+(base) $ conda env create --name new_env -f environment_sp_mlops.yml
+```
+
+# 2. Docker
+## Docker
+* 정의: 컨테이너화 기술을 사용하여 애플리케이션을 패키징하고 배포하는 데 사용되는 오픈 소스 플랫폼. 이를 통해 애플리케이션을 쉽게 배포하고 실행할 수 있음
+* 특징: 경량화된 컨테이너를 제공하며, 이는 독립적이고, 이식성이 뛰어나며, 환경에 구애받지 않는 방식으로 애플리케이션을 실행
+
+## Docker 주요 구성 요소:
+* Docker Image: 애플리케이션을 실행하는데 필요한 모든 파일과 설정을 포함하는 템플릿
+* Docker Container: Image를 기반으로 실행되는 실행 Instance
+* Docker Daemon: Docker Image와 Container를 관리하는 background service
+* Docker Registry: 외부 Image 저장소. 다른 사람들이 공유한 이미지를 사용할 수도 있고, private하게도 저장 가능
+* Docker Client: 사용자가 Docker Daemon과 상호작용하는 Interface
+
+## Docker 생성 단계:
+* 1단계: Dockerfile 작성
+* 2단계: Dockerfile 내에 스크립트를 실행한다면, 스크립트를 작성
+* 3단계: Docker 이미지 빌드
+* 4단계: Docker 컨테이너 실행
+
+## Docker로 Airflow 실행
+* 1단계: Dockerfile 작성
+```
+FROM python:3.8-slim
+
+ENV AIRFLOW_HOME=/usr/local/airflow
+
+RUN apt-get update && \
+    apt-get install -y gcc libc-dev vim && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip install apache-airflow
+
+RUN mkdir -p $AIRFLOW_HOME
+WORKDIR $AIRFLOW_HOME
+RUN airflow db init
+
+COPY my_dag.py $AIRFLOW_HOME/dags/
+
+EXPOSE 8080
+
+CMD airflow webserver -p 8080 & airflow scheduler
+```
+* 2단계: Dockerfile 내에 스크립트를 실행한다면, 스크립트를 작성
+* 3단계: Docker 이미지 빌드
+```
+docker build -t sp_airflow_image .
+```
+* 4단계: Docker 컨테이너 실행
+```
+docker run --name sp_airflow -d -p 8080:8080 sp_airflow_image:latest
+```
+* 5단계: Airflow 계정 생성
+```
+docker ps
+docker exec -it [컨테이너id 또는 이름] bash
+airflow users create \
+    --username [사용자명]\
+    --firstname [이름]\
+    --role Admin \
+    --email [이메일 주소]
+```
+* 6단계: Airflow 접속
+> http://localhost:8080
+
+## DAG
+```
+from airflow import DAG
+from airflow.operators.python_operator import PythonOperator
+from date time import date time, timedelta
+
+default_args = {
+    'owner': 'airflow',
+    'start_date': date time(2024, 1, 1),
+    ###
+}
+
+dag = DAG(
+    'example_dag',
+    default_args=default_args,
+    description='An example DAG'
+    schedule_interval=timedelta(days=1),
+)
+
+def example_task():
+    ###
+    pass
+
+task = PythonOperator(
+    task_id='example_task',
+    python_callable=example_task,
+    dag=dag,
+)
+```
+
+# 3. Airflow
+## Celery Executor
+https://amazelimi.tistory.com/entry/Airflow-LocalExecutor-사용-시-PostgreSQL-설치-Mac-M1-LIM
+
+## Docker Compose
+```
+curl -LfO 'https://airflow.apache.org/docs/apache-airflow/2.8.2/docker-compose.yaml'
+docker-compose up airflow-init
+docker compose up -d
+컨테이너만 내리기 docker-compose down
+전체 삭제 docker-compose down --volumes --rmi all
+```
+https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html
+* 컨테이너는 외부 파일을 인식할 수 없다.
+* 컨테이너 안에 파일을 만들면 컨테이너 재시작시 파일이 사라진다.
+
+## Airflow 파이썬 버전 확인해서 로컬 환경에 해당 버전의 파이썬 설치하기
+```
+python -V
+```
+https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html
+
+## VSCode 설치하기
+* VSCode 다운로드: https://code.visualstudio.com/download#
+* VSCode 설치, 파이썬 확장팩 설치
+* 프로젝트 생성
+* 파이썬 가상환경 설정: python -m venv ./venv
+
+## Git 설치
+```
+brew install git
+```
+
+# Task Decorator
+## Python Decorator 이해
+* 원래의 함수를 감싸서(Wrapping) 바깥에 추가 기능을 덧붙이는 방법
+* 함수를 감싼다
+  * 파이썬은 함수 안에 함수를 선언하는 것이 가능하고
+  * 함수의 인자로 함수를 전달하는 것이 가능하며
+  * 함수 자체를 리턴하는 것이 가능하다.
+  ```
+  def outer func(target_func):
+      def inner_func():
+          print('target 함수 실행 전입니다.')
+          target_func()
+          print('target 함수 실행 후입니다.')
+      return inner_func
+  ```
+
+# 파이썬 함수 인자
+## 파이썬 함수인자, *args
+* args로 들어온 값은 튜플로 저장된다.
+* args에서 값을 꺼낼 때는 인덱스를 이용한다.(예: args[0], args[1])
+* args라는 이름 외 다른 이름으로 받아도 됨(예: some_func(*kk):)
+
+## 파이썬 함수인자, **kwargs
+* 딕셔너리에서 dict['name'] 시도시, name이라는 키가 없을 때 에러가 발생한다.
+  * 이 때 dict.get('name')으로 시도하면 name이라는 키가 없을 때 에러나지 않고 None이 반환되어 상대적으로 안전하다. dict.get('name') or ''의 의미는 name이라는 키가 있으면 value를 꺼내오고 키가 없으면 빈 문자열('')을 받는다는 것을 의미한다.
+```
+def some_func(**kwargs):
+    print(type(kwargs))
+    print(kwargs)
+    name = kwargs.get('name') or ''
+    country = kwargs.get('country') or ''
+    print(f'name:{name}, country:{country}')
+
+some_func(name='hjkim', country='kr')
+```
+
+# Python Operator: op_args 파라미터
+## Case 1. 함수에 일반 변수만 있을 경우
+```
+def regist(name, sex):
+    print(f'이름은 {name}이고 성별은 {sex}입니다')
+
+python_task = PythonOperator(
+    task_id='python_task',
+    python_callable=regist,
+    op_args=['hnyu', 'woman']
+)
+```
+## Case 2. 함수에 일반 변수 + *args도 있을 경우
+```
+def regist(name, sex, *args):
+    print(name)
+    print(sex)
+    print(args)
+
+python_task = PythonOperator(
+    task_id='python_task',
+    python_callable=regist,
+    op_args=['hnyu', 'woman', 'kr', 'Seoul']
+)
+```
+
+## Case 3. 함수에 *args 변수만 있을 경우
+```
+def regist(*args):
+    print(args)
+
+python_task = PythonOperator(
+    task_id='python_task',
+    python_callable=regist,
+    op_args=['hnyu', 'woman', 'kr', 'Seoul']
+)
+```
+
+# Python Operator: op_kwargs 파라미터
+## Case 1. 함수에 일반 변수만 있을 경우
+```
+def regist(name, sex):
+    print(f'이름은 {name}이고 성별은 {sex}입니다')
+
+python_task = PythonOperator(
+    task_id='python_task',
+    python_callable=regist,
+    op_kwargs={'name': 'hnyu', 'sex': 'woman'}   # 딕셔너리로 작성
+)
+```
+## Case 2. 함수에 일반 변수 + **kwargs도 있을 경우
+```
+def regist(name, sex, **kwargs):
+    print(name)
+    print(sex)
+    print(kwargs)
+
+python_task = PythonOperator(
+    task_id='python_task',
+    python_callable=regist,
+    op_kwargs={'name': 'hnyu', 'sex': 'woman', 'country': 'kr', 'city': 'Seoul'}
+)
+```
+
+## Case 3. 함수에 **kwargs 변수만 있을 경우
+```
+def regist(**kwargs):
+    name=kwargs['name'] or ''
+    sex=kwargs['sex'] or ''
+    country=kwargs['country'] or ''
+    city=kwargs['city'] or ''
+    print(f'name은 {name}이고, 성별은 {sex}이고, 국가는 {country}이고, 도시는 {city} 입니다.)
+
+python_task = PythonOperator(
+    task_id='python_task',
+    python_callable=regist,
+    op_args=['hnyu', 'woman', 'kr', 'Seoul'],
+    op_kwargs={'phone': '010-1234-1234', 'email': 'hnyu86@naver.com'}
+)
+```
+
+## Case 4. 일반 파라미터 + *args + **kwargs가 모두 있는 경우에도 변수 전달 가능
+```
+def regist(name, sex, *args, **kwargs):
+    print(name)
+    print(sex)
+    print(args)
+    print(kwargs)
+
+python_task_2 = PythonOperator(
+    task_id='python_task_2',
+    python_callable=regist,
+    op_kwargs={'name': 'hnyu', 'sex': 'woman', 'country': 'kr', 'city': 'Seoul'}
+```
+
+
+# Concepts
+## Container
+* 어떤 것을 실행하기 위해 필요한 모든 요소를 포함하는 소프트웨어 패키지
+* 운영체제를 가상화한 형식이기 때문에, 클라우드에서부터 개인 노트북에 이르기까지 어디서나 실행 가능
+* SW 개발팀은 컨테이너화를 통해 더욱 신속하게 작업을 진행하고 효율적으로 소프트웨어를 배포할 수 있음 -> 전례없는 수준의 확장성을 확보하게 됨
+* 정의: 애플리케이션과 그 필요한 모든 것(코드, 런타임, 시스템 도구, 시스템 라이브러리 등)을 포함하는 표준화된 단위. 애플리케이션은 어떤 컴퓨팅 환경에서도 일관되게 실행될 수 있음
+* 작동 원리: 운영 체제의 커널을 공유하며, 각 컨테이너는 서로 격리된 공간에서 실행. 이는 각 Container가 자체 파일 시스템을 가지고 있는 가벼운 '가상 환경'과 유사하다고 보면 됨. 하드웨어 구조는 가상화하지 않음
