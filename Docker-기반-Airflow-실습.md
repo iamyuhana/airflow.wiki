@@ -327,6 +327,10 @@ python_task_2 = PythonOperator(
     op_kwargs={'name': 'hnyu', 'sex': 'woman', 'country': 'kr', 'city': 'Seoul'}
 ```
 
+# Jinja 템플릿
+* 문서(파일)에서 특정 양식으로 작성된 값을 런타임시 실제 값으로 치환해주는 처리 엔진
+* 템플릿 엔진은 여러 솔루션이 존재하며 그 중 Jinja 템플릿은 파이썬 언어에서 사용하는 엔진
+
 
 # Concepts
 ## Container
