@@ -346,7 +346,7 @@ print(new_template)
   * https://airflow.apache.org/docs/apache-airflow/stable/templates-ref.html
 * 모든 오퍼레이터, 모든 파라미터에 Template 변수 적용이 가능하지 않음
 * Airflow 공식 문서에서 어떤 파라미터에 Template 변수 적용 가능한지 확인 필요
-  * https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/operators.html
+  * https://airflow.apache.org/docs/apache-airflow/stable/_api/airflow/operators/index.html
 
 ## 
 
