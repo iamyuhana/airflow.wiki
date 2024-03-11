@@ -344,6 +344,11 @@ print(new_template)
 * 오퍼레이터 파라미터 입력시 중괄호 {} 2개를 이용하면 Airflow에서 기본적으로 제공하는 변수들을 치환된 값으로 입력할 수 있음
   * 예: 수행 날짜, DAG_ID
   * https://airflow.apache.org/docs/apache-airflow/stable/templates-ref.html
+* 모든 오퍼레이터, 모든 파라미터에 Template 변수 적용이 가능하지 않음
+* Airflow 공식 문서에서 어떤 파라미터에 Template 변수 적용 가능한지 확인 필요
+  * https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/operators.html
+
+## 
 
 # Concepts
 ## Container
