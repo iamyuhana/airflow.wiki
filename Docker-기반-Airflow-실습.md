@@ -348,7 +348,28 @@ print(new_template)
 * Airflow 공식 문서에서 어떤 파라미터에 Template 변수 적용 가능한지 확인 필요
   * https://airflow.apache.org/docs/apache-airflow/stable/_api/airflow/operators/index.html
 
-## 
+# Bash Operator
+* 어떤 파라미터에 Template를 사용할 수 있는가?
+* 파라미터
+  * bash_command (str) (templated)
+  * env (dict[str, str]|None) (templated)
+  * append_env (bool)
+  * output_encoding (str)
+  * skip_exit_code (int)
+  * cwd (str|None)
+```
+bash_t1 = BashOperator(
+    task_id='bash_t1',
+    bash_command='echo "End date is {{ data_interval_end }}"'
+)
+
+bash_t2 = BashOperator(
+    task_id='bash_t2',
+    env={'START_DATE': '{{ data_interval_start | ds }}',
+         'END_DATE': '{{ data_interval_end | ds }}'},
+    bash_command='echo "Start date is $START_DATE" && 'echo "End date is $END_DATE"'  
+) 
+```
 
 # Concepts
 ## Container
