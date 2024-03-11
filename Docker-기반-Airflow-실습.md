@@ -428,6 +428,8 @@ python_t1 = PythonOperator(
     op_kwargs={'start_date': '{{ data_interval_start | ds}}',
                'end_date': '{{ data_interval_end | ds }}'}
 )
+
+python_t1
 ```
 * Python 오퍼레이터는 **kwargs에 Template 변수들을 자동으로 제공해주고 있음
 ```
@@ -439,8 +441,39 @@ def python_function2(**kwargs):
     print('data_interval_start: ' + str(kwargs['data_interval_start']))
     print('data_interval_end: ' + str(kwargs['data_interval_end']))
     print('task_instance: ' + str(kwargs['ti']))
+
 python_function2()
 ```
+
+# Bash 오퍼레이터 with Macro
+## Macro 변수
+* Template 변수 기반 다양한 날짜 연산 가능하도록 연산 모듈을 제공하고 있음
+* Macro를 잘 쓰려면 파이썬 datetime 및 dateutil 라이브러리에 익숙해져야 함
+
+## 파이썬 datetime + dateutil 라이브러리 이해
+```
+from datetime import datetime
+from dateutil import relative delta
+
+now = datetime(year=2024, month=3, day=10)
+print('현재시간: ' + str(now))
+print('---------------월 연산---------------')
+print(now + relativedelta.relativedelta(month=1))
+print(now.replace(month=1))
+print(now + relativedelta.relativedelta(months=-1))
+print('---------------일 연산---------------')
+print(now + relativedelta.relativedelta(day=1))
+print(now.replace(day=1))
+print(now + relativedelta.relativedelta(days=-1))
+print('---------------연산 여러 개---------------')
+print(now + relativedelta.relativedelta(months=-1) + relativedelta.relativedelta(days=-1))
+```
+
+## Bash 오퍼레이터에서 Macro 변수 활용하기
+
+# Jupyter notebook 실행
+(venv) pip install jupyter
+(venv) python -m notebook
 
 # Concepts
 ## Container
