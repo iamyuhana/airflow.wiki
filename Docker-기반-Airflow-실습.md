@@ -340,6 +340,11 @@ new_template = template.render(name='hnyu')
 print(new_template)
 ```
 
+## Airflow에서 사용법
+* 오퍼레이터 파라미터 입력시 중괄호 {} 2개를 이용하면 Airflow에서 기본적으로 제공하는 변수들을 치환된 값으로 입력할 수 있음
+  * 예: 수행 날짜, DAG_ID
+  * https://airflow.apache.org/docs/apache-airflow/stable/templates-ref.html
+
 # Concepts
 ## Container
 * 어떤 것을 실행하기 위해 필요한 모든 요소를 포함하는 소프트웨어 패키지
