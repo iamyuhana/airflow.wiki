@@ -408,7 +408,15 @@ with DAG(
 ```
 
 # Python 오퍼레이터 with Template
-##
+* Python 오퍼레이터는 어떤 파라미터에 Template을 쓸 수 있는가?
+* 파라미터
+  * python_callable
+  * op_kwargs
+  * op_args
+  * templates_dict
+  * templates_exts
+  * show_return_value_in_logs
+  * https://airflow.apache.org/docs/apache-airflow/stable/_api/airflow/operators/python/index.html
 
 
 # Concepts
