@@ -417,7 +417,18 @@ with DAG(
   * templates_exts
   * show_return_value_in_logs
   * https://airflow.apache.org/docs/apache-airflow/stable/_api/airflow/operators/python/index.html
+```
+def python_function1(start_date, end_date, **kwargs):
+    print(start_date)
+    print(end_date)
 
+python_t1 = PythonOperator(
+    task_id='python_t1',
+    python_callable=python_function,
+    op_kwargs={'start_date': '{{ data_interval_start | ds}}',
+               'end_date': '{{ data_interval_end | ds }}'}
+)
+```
 
 # Concepts
 ## Container
