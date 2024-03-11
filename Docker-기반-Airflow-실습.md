@@ -470,10 +470,8 @@ print(now + relativedelta.relativedelta(months=-1) + relativedelta.relativedelta
 ```
 
 ## Bash 오퍼레이터에서 Macro 변수 활용하기
-* 예1)
-* 예2) 매월 둘째주 토요일에 수행되는 dag에서<br>
-  변수 START_DATE: 2주 전 월요일,<br>
-  변수 END_DATE: 2주 전 토요일로 env 셋팅하기
+* 예1) 첫번째 task. 매월 말일 수행되는 dag에서 변수 START_DATE: 전월 말일, 변수 END_DATE: 어제로 env 셋팅하기
+* 예2) 두번째 task. 매월 둘째주 토요일(6#2)에 수행되는 dag에서 변수 START_DATE: 2주 전 월요일, 변수 END_DATE: 2주 전 토요일로 env 셋팅하기
 
 # Jupyter notebook 실행
 (venv) pip install jupyter
