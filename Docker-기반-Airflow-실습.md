@@ -330,6 +330,8 @@ python_task_2 = PythonOperator(
 # Jinja 템플릿
 * 문서(파일)에서 특정 양식으로 작성된 값을 런타임시 실제 값으로 치환해주는 처리 엔진
 * 템플릿 엔진은 여러 솔루션이 존재하며 그 중 Jinja 템플릿은 파이썬 언어에서 사용하는 엔진
+* 파이썬 기반 웹 프레임워크인 Flask, Django에서 주로 사용(주로 HTML 템플릿 저장 후 화면에 보여질 때 실제 값으로 변환해서 출력)
+  * SQL 작성시에도 활용 가능
 ```
 from jinja2 import Template
 
