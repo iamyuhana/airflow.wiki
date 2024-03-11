@@ -433,7 +433,7 @@ python_t1 = PythonOperator(
 ```
 @task(task_id='python_t2')
 def python_function2(**kwargs):
-    print(kwargs)
+    print(kwargs)    # 딕셔너리 형태
     print('ds: ' + kwargs['ds'])
     print('ts: ' + str(kwargs['ts']))
     print('data_interval_start: ' + str(kwargs['data_interval_start']))
