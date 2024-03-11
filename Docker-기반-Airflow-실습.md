@@ -365,11 +365,29 @@ bash_t1 = BashOperator(
 
 bash_t2 = BashOperator(
     task_id='bash_t2',
-    env={'START_DATE': '{{ data_interval_start | ds }}',
+    env={'START_DATE': '{{ data_interval_start | ds }}',    # ds: yyyy-mm-dd 형식
          'END_DATE': '{{ data_interval_end | ds }}'},
     bash_command='echo "Start date is $START_DATE" + ' echo "End date is $END_DATE"'  
 ) 
 ```
+
+# Airflow 날짜 개념
+## Airflow 날짜 Template 변수
+* 예: 일 배치
+      _________________________
+      |                       |
+---이전배치일--------------------배치일---
+  2024-03-24                2024-03-25
+ = 논리적 기준일               = data_interval_end
+ = data_interval_start     = next_execution_date (과거 버전) 
+ = dag_run.logical_date
+ = ds (yyyy-mm-dd 형식)
+ = ts (타임스탬프)
+ = execution_date (과거 버전)
+
+## 모든 Template 날짜 변수 출력하기
+
+
 
 # Concepts
 ## Container
