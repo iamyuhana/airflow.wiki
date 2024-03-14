@@ -475,6 +475,60 @@ print(now + relativedelta.relativedelta(months=-1) + relativedelta.relativedelta
 
 # Python 오퍼레이터 with Macro
 
+# Xcom (Cross Communication)
+* Airflow DAG 안 Task 간 데이터 공유를 위해 사용되는 기술
+  * 예) Task1 수행 중 내용이나 결과를 Task2에서 사용 또는 입력으로 주고 싶은 경우
+* 주로 작은 규모의 데이터 공유를 위해 사용(Xcom 내용은 메타 DB의 Xcom 테이블에 값이 저장됨)
+* 1GB 이상의 대용량 데이터 공유를 위해서는 외부 솔루션 사용 필요(AWS S3, HDFS 등)
+
+## Python 오퍼레이터에서 Xcom 사용하기
+### 방법 1) **kwargs에 존재하는 ti (task_instance) 객체 활용
+* template 변수에서 task_instance라는 객체를 얻을 수 있으며 task_instance 객체가 가진 xcom_push 메서드를 활용할 수 있음
+```
+@task(task_id='python_xcom_push_task')
+def xcom_push(**kwargs):
+    ti = kwargs('ti')
+    ti.xcom_push(key="result1", value="value_1")
+    ti.xcom_push(key="result2", value=[1, 2, 3])
+
+@task(task_id='python_xcom_pull_task')
+def xcom_pull(**kwargs):
+    ti = kwargs('ti')
+    value_key1 = t1.xcom_pull(key="result1")
+    value_key2 = t1.xcom_pull(key="result2", task_ids='python_xcom_push_task')
+    print(value_key1)
+    print(value_key2)
+```
+### 방법 2-1) 파이썬 함수의 return 값 활용(1안)
+```
+@task(task_id='xcom_push_by_return')
+def xcom_push_by_return(**kwargs):
+    transaction_value = 'status Good'
+    return transaction_value
+
+@task(task_id='xcom_pull_by_return')
+def xcom_pull_by_return(status, **kwargs):
+    print(status)
+
+xcom_pull_by_return(xcom_push_by_return())    # task 데코레이터 사용시 함수 입력/출력 관계만으로 Task flow 정의가 됨
+```
+
+### 방법 2-2) 파이썬 함수의 return 값 활용(2안)
+```
+@task(task_id='xcom_push_by_return')
+def xcom_push_return(**kwargs):
+    transaction_value = 'status Good'
+    return transaction_value    # return한 값은 자동으로 xcom에 key='return_value', task_ids=task_id로 저장됨
+
+@task(task_id='xcom_pull_by_return')
+def xcom_pull_return_by_method(**kwargs):
+    ti = kwargs['ti']    # return한 값을 꺼낼 때는 key를 명시하지 않아도 됨(자동으로 key='return_value'를 찾음)
+    pull_value = ti.xcom_pull(key='return_value', task_ids='xcom_push_by_return')    # return한 Task가 여러 개 있을 때는 task_ids를 찾음
+    print(pull_value)
+
+xcom_push_by_return() >> xcom_pull_by_return()
+```
+
 
 # Jupyter notebook 실행
 (venv) pip install jupyter
