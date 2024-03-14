@@ -529,6 +529,25 @@ def xcom_pull_return_by_method(**kwargs):
 xcom_push_by_return() >> xcom_pull_by_return()
 ```
 
+## Bash 오퍼레이터에서 Xcom 사용하기
+* Bash 오퍼레이터는 env, bash_command 파라미터에서 Template 이용하여 push/pull
+```
+bash_push = BashOperator(
+    task_id='bash_push',
+    bash_command="echo STARY && "
+                 "echo XCOM_PUSHED "
+                 "{{ ti.xcom_push(key='bash pushed', value='first_bash_message') }} && "
+                 "echo COMPLETE"    # 마지막 출력문은 자동으로 return_value에 저장됨
+)
+
+bash_pull = BashOperator(
+    task_id='bash_pull',
+    env={'PUSHED_VALUE': "{{ ti.xcom_pull(key='bash_pushed') }}",
+         'RETURN_VALUE': "{{ ti.xcom_pull(task_ids='bash_push' }}"},    # task_ids만 지정하면 key
+    bash_command="echo $PUSHED_VALUE && echo $RETURN_VALUE",
+    do_xcom_push=False
+)
+```
 
 # Jupyter notebook 실행
 (venv) pip install jupyter
