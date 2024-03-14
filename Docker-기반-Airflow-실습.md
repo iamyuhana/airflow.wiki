@@ -552,6 +552,7 @@ bash_pull = BashOperator(
 # Python & Bash 오퍼레이터 with Xcom
 ## Python -> Bash 오퍼레이터 Xcom 전달
 
+
 ## Bash -> Python 오퍼레이터 Xcom 전달
 
 
