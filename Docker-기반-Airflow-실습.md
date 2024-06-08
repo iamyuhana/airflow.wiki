@@ -3,6 +3,7 @@
 $ brew install docker
 $ brew install docker-compose
 ```
+Docker Engine(Daemon)과 Docker CLI(Client)
 
 # 1. 아나콘다 설치 후 셋팅
 ## 가상환경 생성
