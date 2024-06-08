@@ -1,3 +1,9 @@
+# 0. Mac에 Docker 설치
+```
+$ brew install docker
+$ brew install docker-compose
+```
+
 # 1. 아나콘다 설치 후 셋팅
 ## 가상환경 생성
 ```
