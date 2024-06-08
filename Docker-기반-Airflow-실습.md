@@ -1,8 +1,5 @@
 # 0. Mac에 Docker 설치
-```
-$ brew install docker
-$ brew install docker-compose
-```
+[Docker](https://docs.docker.com/desktop/install/mac-install/)
 Docker Engine(Daemon)과 Docker CLI(Client)
 
 # 1. 아나콘다 설치 후 셋팅
