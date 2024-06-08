@@ -168,6 +168,7 @@ docker composer up    # docker-compose.yaml 파일이 있는 위치에서 실행
 https://amazelimi.tistory.com/entry/Airflow-LocalExecutor-사용-시-PostgreSQL-설치-Mac-M1-LIM
 
 ## Docker Compose
+* 여러 개의 도커 컨테이너 설정을 한방에 관리하기 위한 도커 확장 기술. Airflow를 설치하기 위한 도커 컨테이너 세팅 내용이 들어있음
 ```
 curl -LfO 'https://airflow.apache.org/docs/apache-airflow/2.8.2/docker-compose.yaml'
 docker-compose up airflow-init
