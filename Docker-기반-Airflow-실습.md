@@ -1,6 +1,6 @@
 # 0. Mac에 Docker 설치
-https://docs.docker.com/desktop/install/mac-install/
-https://docs.docker.com/get-started/
+* https://docs.docker.com/desktop/install/mac-install/
+* https://docs.docker.com/get-started/
 * Docker Engine(Daemon)과 Docker CLI(Client)
 * Docker Desktop 실행
 ```
