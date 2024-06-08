@@ -183,10 +183,10 @@ https://amazelimi.tistory.com/entry/Airflow-LocalExecutor-사용-시-PostgreSQL-
 curl -LfO 'https://airflow.apache.org/docs/apache-airflow/2.9.1/docker-compose.yaml'
 mkdir -p ./dags ./logs ./plugins ./config
 echo -e "AIRFLOW_UID=$(id -u)" > .env
-docker compose up airflow-init
+docker-compose up airflow-init
 docker compose --profile flower up
 docker compose up -d
-컨테이너만 내리기 docker-compose down
+컨테이너만 내리기(Ctrl+C) docker-compose down
 전체 삭제 docker-compose down --volumes --rmi all
 ```
 https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html
