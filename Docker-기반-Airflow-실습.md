@@ -1,6 +1,10 @@
 # 0. Mac에 Docker 설치
-[Docker](https://docs.docker.com/desktop/install/mac-install/)
-Docker Engine(Daemon)과 Docker CLI(Client)
+https://docs.docker.com/desktop/install/mac-install/
+* Docker Engine(Daemon)과 Docker CLI(Client)
+Docker Desktop 실행
+```
+sudo docker run hello-world
+```
 
 # 1. 아나콘다 설치 후 셋팅
 ## 가상환경 생성
